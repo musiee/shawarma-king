@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shawarma King | শাওয়ারমা কিং</title>
+<meta name="description" content="Shawarma King — shawarma, wraps and platters. Dine-in and takeaway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fff4d6;
+    --ink: #161616;
+    --pink: #ff4f8b;
+    --teal: #19c2b0;
+    --yellow: #ffc93c;
+    --purple: #6b4eff;
+    --orange: #ff7a1a;
+    --display: "Bungee", Impact, "Arial Black", sans-serif;
+    --sans: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --pop: cubic-bezier(.34, 1.56, .64, 1);
+    --hard: 6px 6px 0 var(--ink);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6;
+    overflow-x: hidden;
+    background-image: radial-gradient(rgba(22, 22, 22, .12) 1.5px, transparent 1.5px); background-size: 22px 22px;
+  }
+  ::selection { background: var(--pink); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+  img { display: block; max-width: 100%; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; position: relative; }
+
+  /* ticker */
+  .ticker { background: var(--ink); color: var(--yellow); overflow: hidden; white-space: nowrap; padding: .45rem 0; font-family: var(--display); font-size: .8rem; letter-spacing: .08em; }
+  .track { display: inline-flex; animation: slide 28s linear infinite; will-change: transform; }
+  .track span::after { content: "★"; margin: 0 1.6rem; color: var(--pink); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 3px solid var(--ink); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: .7rem; }
+  .brand { font-family: var(--display); font-size: 1.15rem; background: var(--yellow); border: 3px solid var(--ink); padding: .2rem .8rem; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg); transition: transform .3s var(--pop); }
+  .brand:hover { transform: rotate(2deg) scale(1.06); }
+  nav { display: flex; gap: .7rem; }
+  nav a { font-weight: 700; font-size: .9rem; padding: .25rem .9rem; border: 3px solid var(--ink); border-radius: 999px; background: #fff; transition: transform .25s var(--pop), background .2s, box-shadow .2s; }
+  nav a:hover { transform: translate(-2px, -3px) rotate(-3deg); box-shadow: 3px 4px 0 var(--ink); }
+  nav a:nth-child(1):hover { background: var(--pink); }
+  nav a:nth-child(2):hover { background: var(--teal); }
+  nav a:nth-child(3):hover { background: var(--yellow); }
+
+  /* hero */
+  .hero { position: relative; padding: 4.5rem 0 6rem; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; z-index: 2; }
+  .sticker { display: inline-block; background: var(--pink); color: #fff; font-weight: 700; font-size: 1.25rem; border: 3px solid var(--ink); padding: .15rem 1rem; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-4deg); margin-bottom: 1.4rem; animation: wiggle 3.5s ease-in-out infinite; }
+  @keyframes wiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(1deg) translateY(-3px); } }
+  h1 { font-size: clamp(2rem, 6.6vw, 4.6rem); letter-spacing: .01em; }
+  h1 .l1, h1 .l2 { white-space: nowrap; }
+  h1 .l1 { display: block; color: var(--orange); text-shadow: 3px 3px 0 var(--ink), 6px 6px 0 var(--yellow), 9px 9px 0 var(--ink); }
+  h1 .l2 { display: block; color: var(--paper); -webkit-text-stroke: 3px var(--ink); text-shadow: 5px 5px 0 var(--teal); margin-top: .12em; }
+  h1 .ch { display: inline-block; }
+  .js h1 .ch { animation: drop .7s var(--pop) both; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-1em) rotate(-20deg) scale(.4); } }
+  h1 .ch:hover { animation: none; opacity: 1; transform: translateY(-.12em) rotate(-8deg); transition: transform .2s var(--pop); }
+  .typed { margin: 1.8rem 0 1.6rem; font-weight: 700; font-size: 1.15rem; background: var(--ink); color: var(--yellow); display: inline-block; padding: .4rem 1rem; font-family: ui-monospace, Consolas, monospace; }
+  .typed b { color: #fff; font-weight: 700; }
+  .typed .caret { display: inline-block; width: .6em; height: 1.1em; background: var(--pink); vertical-align: text-bottom; margin-left: 2px; animation: blink .8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lede { max-width: 28em; font-size: 1.1rem; margin-bottom: 1.8rem; font-weight: 500; }
+  .btns { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .btn { font-family: var(--display); font-size: .95rem; padding: .8rem 1.5rem; border: 3px solid var(--ink); box-shadow: var(--hard); background: var(--yellow); transition: transform .15s, box-shadow .15s, background .2s; display: inline-block; }
+  .btn:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+  .btn:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--ink); }
+  .btn.alt { background: #fff; }
+  .btn.alt:hover { background: var(--teal); }
+
+  .stack { position: relative; height: 24rem; }
+  .polaroid { position: absolute; background: #fff; border: 3px solid var(--ink); padding: .6rem .6rem 0; box-shadow: var(--hard); transition: transform .45s var(--pop), box-shadow .3s, z-index 0s; cursor: pointer; }
+  .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); }
+  .polaroid figcaption { font-family: var(--display); font-size: .72rem; text-align: center; padding: .55rem 0 .6rem; }
+  .polaroid::before { content: ""; position: absolute; top: -14px; left: 50%; width: 5rem; height: 1.5rem; margin-left: -2.5rem; background: rgba(255, 201, 60, .85); border: 2px solid var(--ink); transform: rotate(-3deg); }
+  .p1 { width: 13.5rem; left: 22%; top: 1rem; --r: -5deg; z-index: 3; }
+  .p2 { width: 11rem; left: 0; top: 9rem; --r: -13deg; z-index: 2; }
+  .p3 { width: 11rem; right: 0; top: 10.5rem; --r: 10deg; z-index: 2; }
+  .p2::before { background: rgba(255, 79, 139, .85); }
+  .p3::before { background: rgba(25, 194, 176, .85); }
+  .polaroid { transform: rotate(var(--r)); animation: sway 5s ease-in-out infinite; }
+  .p2 { animation-delay: -1.5s; } .p3 { animation-delay: -3s; }
+  @keyframes sway { 50% { transform: rotate(calc(var(--r) + 3deg)) translateY(-8px); } }
+  .polaroid:hover { animation-play-state: paused; transform: rotate(0deg) scale(1.1); z-index: 5; box-shadow: 12px 12px 0 var(--ink); }
+
+  .burst { position: absolute; right: -.5rem; top: -1.5rem; width: 6.6rem; height: 6.6rem; z-index: 6; display: grid; place-items: center; text-align: center; animation: thump 1.6s ease-in-out infinite; }
+  .burst i, .burst i::before, .burst i::after { content: ""; position: absolute; inset: 0; background: var(--yellow); border: 3px solid var(--ink); }
+  .burst i { animation: spin 14s linear infinite; }
+  .burst i::before { inset: -3px; transform: rotate(30deg); }
+  .burst i::after { inset: -3px; transform: rotate(60deg); }
+  .burst u { position: absolute; inset: 6px; background: var(--yellow); border-radius: 50%; z-index: 1; }
+  .burst b { position: relative; z-index: 2; font-family: var(--display); font-size: 1.5rem; line-height: 1; }
+  .burst b small { display: block; font-family: var(--sans); font-size: .62rem; font-weight: 700; letter-spacing: .06em; margin-top: 2px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes thump { 50% { transform: scale(1.09) rotate(6deg); } }
+
+  /* floating shapes */
+  .shape { position: absolute; z-index: 1; pointer-events: none; will-change: transform; }
+  .shape > * { display: block; animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-18px) rotate(14deg); } }
+  .s1 { left: 4%; top: 12%; } .s1 > * { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--teal); border: 3px solid var(--ink); }
+  .s2 { right: 6%; bottom: 10%; } .s2 > * { width: 0; height: 0; border-left: 2rem solid transparent; border-right: 2rem solid transparent; border-bottom: 3.4rem solid var(--pink); animation-delay: -2s; filter: drop-shadow(3px 3px 0 var(--ink)); }
+  .s3 { left: 44%; bottom: 6%; } .s3 > * { animation-delay: -3.5s; }
+  .s4 { left: 38%; top: 6%; } .s4 > * { width: 2.4rem; height: 2.4rem; background: var(--purple); border: 3px solid var(--ink); animation-delay: -1s; animation-duration: 7.5s; }
+  .s5 { left: 2%; bottom: 14%; } .s5 > * { animation-delay: -4.5s; font-family: var(--display); font-size: 3rem; color: var(--yellow); -webkit-text-stroke: 3px var(--ink); line-height: 1; }
+
+  /* tape */
+  .tape { background: var(--pink); border-block: 3px solid var(--ink); transform: rotate(-1.5deg) scale(1.03); overflow: hidden; white-space: nowrap; padding: .7rem 0; font-family: var(--display); font-size: 1.3rem; color: #fff; text-shadow: 2px 2px 0 var(--ink); position: relative; z-index: 3; }
+  .tape .track { animation-duration: 22s; animation-direction: reverse; }
+  .tape .track span::after { content: "✺"; color: var(--yellow); }
+  .tape:hover .track { animation-play-state: paused; }
+
+  /* reveal */
+  .js .rv { opacity: 0; transform: translateY(40px) scale(.85) rotate(var(--rr, -3deg)); transition: opacity .4s, transform .7s var(--pop); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  section { padding: 5.5rem 0; position: relative; }
+  .label { display: inline-block; font-weight: 700; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: .15rem .8rem; margin-bottom: 1rem; }
+  h2 { font-size: clamp(2rem, 5.5vw, 3.4rem); margin-bottom: 2.6rem; text-shadow: 3px 3px 0 var(--yellow); }
+  h2 mark { background: none; color: var(--pink); text-shadow: 3px 3px 0 var(--ink); }
+
+  .menu { background: var(--teal); border-bottom: 3px solid var(--ink); margin-top: -1.2rem; padding-top: 7rem; }
+  .menu h2 { text-shadow: 3px 3px 0 var(--paper); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+  .card { background: var(--paper); border: 3px solid var(--ink); box-shadow: var(--hard); padding: 1rem; height: 100%; position: relative; transition: transform .3s var(--pop), box-shadow .3s; }
+  .card:hover { transform: translate(-5px, -8px) rotate(-1.5deg); box-shadow: 13px 15px 0 var(--ink); }
+  .cards > :nth-child(2) .card:hover { transform: translate(0, -10px) rotate(1.5deg); }
+  .card .ph { border: 3px solid var(--ink); overflow: hidden; background: var(--ink); }
+  .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s var(--pop), filter .3s; }
+  .card:hover img { transform: scale(1.12) rotate(2deg); filter: saturate(1.25); }
+  .card .trk { position: absolute; top: -1rem; right: -1rem; font-family: var(--display); font-size: .8rem; background: var(--yellow); border: 3px solid var(--ink); border-radius: 50%; width: 3.4rem; height: 3.4rem; display: grid; place-items: center; transform: rotate(12deg); transition: transform .5s var(--pop); z-index: 2; }
+  .card:hover .trk { transform: rotate(372deg) scale(1.15); }
+  .cards > :nth-child(2) .trk { background: var(--pink); color: #fff; }
+  .cards > :nth-child(3) .trk { background: var(--purple); color: #fff; }
+  .card h3 { font-size: 1.15rem; margin: 1rem 0 .4rem; }
+  .card p { font-size: .95rem; font-weight: 500; }
+  .note { margin-top: 2.2rem; font-weight: 700; background: var(--paper); border: 3px solid var(--ink); display: inline-block; padding: .4rem 1rem; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .tile { border: 3px solid var(--ink); box-shadow: var(--hard); padding: 1.6rem 1.2rem; text-align: center; transition: transform .3s var(--pop); }
+  .tile:hover { transform: rotate(-3deg) scale(1.06); }
+  .tiles > :nth-child(even) .tile:hover { transform: rotate(3deg) scale(1.06); }
+  .tile .n { font-family: var(--display); font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1; }
+  .tile .l { font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin-top: .6rem; }
+  .t1 { background: var(--yellow); } .t2 { background: var(--pink); color: #fff; } .t3 { background: #fff; } .t4 { background: var(--purple); color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2.4rem; }
+  .chip { font-family: var(--display); font-size: .9rem; background: #fff; border: 3px solid var(--ink); border-radius: 999px; padding: .45rem 1.2rem; box-shadow: 4px 4px 0 var(--ink); animation: hop 2.4s ease-in-out infinite; }
+  .chip:nth-child(2) { animation-delay: .25s; background: var(--teal); }
+  .chip:nth-child(3) { animation-delay: .5s; background: var(--yellow); }
+  @keyframes hop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-9px) rotate(-3deg); } }
+
+  .visit { background: var(--purple); border-block: 3px solid var(--ink); }
+  .visit .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2.5rem; align-items: center; }
+  .visit h2 { color: #fff; text-shadow: 3px 3px 0 var(--ink); margin-bottom: 1.6rem; }
+  .info { background: var(--paper); border: 3px solid var(--ink); box-shadow: var(--hard); padding: 1.4rem 1.5rem; margin-bottom: 1.8rem; }
+  .info div + div { margin-top: .9rem; padding-top: .9rem; border-top: 3px dotted var(--ink); }
+  .info small { display: block; font-weight: 700; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--pink); }
+  .info b { font-size: 1.05rem; }
+  .window { border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); background: #c9c9c9; }
+  .bar { background: linear-gradient(90deg, #12127a, #2f7fd6); color: #fff; font-weight: 700; font-size: .85rem; padding: .3rem .5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--ink); }
+  .bar span:last-child { display: flex; gap: 4px; }
+  .bar i { width: 1.15rem; height: 1.05rem; background: #c9c9c9; border: 2px solid; border-color: #fff #555 #555 #fff; color: var(--ink); font-style: normal; font-size: .7rem; line-height: .8rem; text-align: center; }
+  .window iframe { display: block; width: 100%; height: 21rem; border: 0; background: var(--paper); }
+
+  footer { background: var(--ink); color: var(--paper); padding: 1.6rem 0; font-weight: 600; font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; }
+  footer b { color: var(--yellow); }
+
+  @media (max-width: 820px) {
+    nav { display: none; }
+    .hero { padding-top: 3rem; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .stack { height: 21rem; max-width: 22rem; margin: 0 auto; width: 100%; }
+    .p1 { width: 11.5rem; } .p2, .p3 { width: 9rem; }
+    .s3, .s4 { display: none; }
+    section { padding: 4rem 0; }
+    .menu { padding-top: 5.5rem; }
+    .cards { grid-template-columns: 1fr; max-width: 21rem; }
+    .tiles { grid-template-columns: repeat(2, 1fr); }
+    .visit .wrap { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .js .rv, .js h1 .ch { opacity: 1; transform: none; }
+    .polaroid { transform: rotate(var(--r)); }
+  }
+  .phd { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; padding: .6rem; text-align: center;
+    font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; transition: transform .5s var(--pop);
+    background: repeating-linear-gradient(45deg, var(--yellow) 0 14px, #fff 14px 28px); }
+  .phd span { background: var(--ink); color: var(--paper); padding: .25rem .6rem; }
+  .polaroid .phd { aspect-ratio: 1; border: 2px solid var(--ink); }
+  .p2 .phd { background: repeating-linear-gradient(45deg, var(--pink) 0 14px, #fff 14px 28px); }
+  .p3 .phd { background: repeating-linear-gradient(45deg, var(--teal) 0 14px, #fff 14px 28px); }
+  .card:hover .phd { transform: scale(1.12) rotate(2deg); }
+  /* fixed bottom blur: one masked layer, faded out at the page extremes */
+  #bottom-blur {
+    position: fixed; left: 0; bottom: 0; width: 100%; height: 7.5rem;
+    z-index: 500; pointer-events: none;
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    mask-image: linear-gradient(to bottom, transparent, #000 60%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%);
+    opacity: 0; transition: opacity .5s ease-out;
+  }
+  #bottom-blur.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { #bottom-blur { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>Dine-in</span><span>Takeaway</span><span>Your phone number</span><span>৳150–300 per person</span>
+  <span>Dine-in</span><span>Takeaway</span><span>Your phone number</span><span>৳150–300 per person</span>
+</div></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Shawarma King</a>
+    <nav aria-label="Sections">
+      <a href="#menu">Dishes</a>
+      <a href="#facts">Facts</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<div id="bottom-blur" aria-hidden="true"></div>
+<main>
+<div class="hero" id="top">
+  <div class="shape s1" data-d="30"><span></span></div>
+  <div class="shape s2" data-d="-45"><span></span></div>
+  <div class="shape s3" data-d="22"><svg width="110" height="26" viewBox="0 0 110 26"><path d="M3 13 Q 14 -6 25 13 T 47 13 T 69 13 T 91 13 T 107 13" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <div class="shape s4" data-d="-28"><span></span></div>
+  <div class="shape s5" data-d="38"><span>+</span></div>
+
+  <div class="wrap">
+    <div>
+      <span class="sticker">শাওয়ারমা কিং</span>
+      <h1 id="title" aria-label="Shawarma King"><span class="l1">Shawarma</span><span class="l2">King</span></h1>
+      <p class="typed">Now serving: <b id="typed">Chicken Shawarma</b><span class="caret"></span></p>
+      <p class="lede">Shawarma carved off the spit, wrapped to order. Eat in or take it with you.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Dhaka" target="_blank" rel="noopener">Get directions →</a>
+        <a class="btn alt" href="#menu">See the dishes</a>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="burst" aria-label="Hot and fresh"><i></i><u></u><b>HOT<small>&amp; FRESH</small></b></div>
+      <figure class="polaroid p2"><div class="phd"><span>Example dish picture</span></div><figcaption>Beef Shawarma</figcaption></figure>
+      <figure class="polaroid p3"><div class="phd"><span>Example dish picture</span></div><figcaption>Shawarma Platter</figcaption></figure>
+      <figure class="polaroid p1"><div class="phd"><span>Example dish picture</span></div><figcaption>Chicken Shawarma</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="tape" aria-hidden="true"><div class="track">
+  <span>Chicken Shawarma</span><span>Beef Shawarma</span><span>Shawarma Platter</span><span>Hot off the spit</span><span>Chicken Shawarma</span><span>Beef Shawarma</span><span>Shawarma Platter</span><span>Hot off the spit</span>
+  <span>Chicken Shawarma</span><span>Beef Shawarma</span><span>Shawarma Platter</span><span>Hot off the spit</span><span>Chicken Shawarma</span><span>Beef Shawarma</span><span>Shawarma Platter</span><span>Hot off the spit</span>
+</div></div>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="rv">
+      <span class="label">The greatest hits</span>
+      <h2>House <mark>favourites</mark></h2>
+    </div>
+    <div class="cards">
+      <div class="rv" style="--rr:-5deg"><article class="card">
+        <span class="trk">No.1</span>
+        <div class="ph"><div class="phd"><span>Example dish picture</span></div></div>
+        <h3>Chicken Shawarma</h3><p>Chicken off the spit, garlic sauce, salad, wrapped hot.</p>
+      </article></div>
+      <div class="rv" style="--rr:4deg"><article class="card">
+        <span class="trk">No.2</span>
+        <div class="ph"><div class="phd"><span>Example dish picture</span></div></div>
+        <h3>Beef Shawarma</h3><p>Slow-roasted beef with tahini and pickles in warm bread.</p>
+      </article></div>
+      <div class="rv" style="--rr:-4deg"><article class="card">
+        <span class="trk">No.3</span>
+        <div class="ph"><div class="phd"><span>Example dish picture</span></div></div>
+        <h3>Shawarma Platter</h3><p>A full plate: meat, rice, salad and two sauces.</p>
+      </article></div>
+    </div>
+    <p class="note rv">Full menu with prices coming soon. Ask our staff for today's specials!</p>
+  </div>
+</section>
+
+<section id="facts">
+  <div class="wrap">
+    <div class="rv">
+      <span class="label">The numbers</span>
+      <h2>Good to <mark>know</mark></h2>
+    </div>
+    <div class="tiles">
+      <div class="rv" style="--rr:-6deg"><div class="tile t1"><div class="n">৳<span class="count" data-to="150">0</span>+</div><div class="l">Per person</div></div></div>
+      <div class="rv" style="--rr:5deg"><div class="tile t2"><div class="n">Eat in</div><div class="l">Dine with us</div></div></div>
+      <div class="rv" style="--rr:-4deg"><div class="tile t3"><div class="n">To go</div><div class="l">Takeaway</div></div></div>
+    </div>
+    <div class="chips rv">
+      <span class="chip">Dine-in</span>
+      <span class="chip">Takeaway</span>
+      <a class="chip" href="#contact">Your phone number</a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="rv">
+      <span class="label">Find us</span>
+      <h2>Come hungry!</h2>
+      <div class="info">
+        <div><small>Address</small><b>Your address goes here</b></div>
+        <div><small>Phone</small><b>01XXX-XXXXXX</b></div>
+        <div><small>Budget</small><b>৳150–300 per person</b></div>
+      </div>
+      <div class="btns"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Dhaka" target="_blank" rel="noopener">Open in Google Maps →</a><a class="btn alt" href="#contact">Call us</a></div>
+    </div>
+    <div class="window rv" style="--rr:3deg">
+      <div class="bar"><span>📍 Map — Shawarma King</span><span aria-hidden="true"><i>_</i><i>□</i><i>×</i></span></div>
+      <iframe title="Map showing Shawarma King" loading="lazy" src="https://www.google.com/maps?q=Dhaka&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 <b>Shawarma King</b></p>
+    <p>Demo website</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = matchMedia("(pointer: fine)").matches;
+
+  /* title letters */
+  var n = 0;
+  document.querySelectorAll("#title > span").forEach(function (line) {
+    line.innerHTML = line.textContent.split("").map(function (c) {
+      return '<span class="ch" aria-hidden="true" style="animation-delay:' + (100 + n++ * 70) + 'ms">' + c + "</span>";
+    }).join("");
+  });
+
+  /* typewriter */
+  var typed = document.getElementById("typed");
+  var items = ["Chicken Shawarma", "Beef Shawarma", "Shawarma Platter", "good vibes"];
+  if (!reduced) {
+    var ti = 0, pos = items[0].length, dir = -1, wait = 40;
+    setInterval(function () {
+      if (wait > 0) { wait--; return; }
+      pos += dir;
+      typed.textContent = items[ti].slice(0, pos);
+      if (pos === 0) { dir = 1; ti = (ti + 1) % items.length; wait = 6; }
+      else if (pos === items[ti].length && dir === 1) { dir = -1; wait = 35; }
+    }, 55);
+  }
+
+  /* reveal */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      var sibs = [].filter.call(el.parentElement.children, function (c) { return c.classList.contains("rv"); });
+      el.style.transitionDelay = Math.min(sibs.indexOf(el) * 120, 480) + "ms";
+      el.classList.add("in");
+      io.unobserve(el);
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+
+  /* counters */
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target, to = +el.dataset.to, dec = +el.dataset.dec || 0, t0 = null;
+      cio.unobserve(el);
+      if (reduced) { el.textContent = to.toFixed(dec); return; }
+      requestAnimationFrame(function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / 1300, 1);
+        el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec);
+        if (p < 1) requestAnimationFrame(step);
+      });
+    });
+  }, { threshold: .5 });
+  document.querySelectorAll(".count").forEach(function (el) { cio.observe(el); });
+
+  /* shape parallax */
+  if (!reduced && fine) {
+    var shapes = document.querySelectorAll(".shape");
+    addEventListener("pointermove", function (e) {
+      var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      shapes.forEach(function (s) {
+        var d = +s.dataset.d;
+        s.style.transform = "translate(" + x * d + "px," + y * d + "px)";
+      });
+    }, { passive: true });
+  }
+  /* bottom blur: on through the middle of the page, off at top and bottom */
+  var blur = document.getElementById("bottom-blur");
+  if (blur) {
+    var tick = function () {
+      var max = root.scrollHeight - root.clientHeight;
+      var p = max > 40 ? root.scrollTop / max : 0;
+      blur.classList.toggle("on", max > 40 && p > 0.12 && p < 0.97);
+    };
+    addEventListener("scroll", tick, { passive: true });
+    addEventListener("resize", tick);
+    tick();
+  }
+})();
+</script>
+</body>
+</html>
